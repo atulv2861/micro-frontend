@@ -1,0 +1,22 @@
+{
+  "name": "micro-frontend-demo",
+  "version": "1.0.0",
+  "description": "Micro-frontend architecture demo based on Dream11's implementation",
+  "scripts": {
+    "install:all": "npm install --prefix container && npm install --prefix app-a && npm install --prefix app-b && npm install --prefix app-c",
+    "start:container": "cd container && npm run dev",
+    "start:app-a": "cd app-a && npm run dev",
+    "start:app-b": "cd app-b && npm run dev",
+    "start:app-c": "cd app-c && npm run dev",
+    "build:all": "cd container && npm run build && cd ../app-a && npm run build && cd ../app-b && npm run build && cd ../app-c && npm run build"
+  },
+  "keywords": [
+    "micro-frontend",
+    "microfrontend",
+    "react",
+    "webpack",
+    "demo"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,226 @@
+.app-selector-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.app-selector-button:hover {
+  background: #5568d3;
+  transform: translateY(-1px);
+}
+
+.app-selector-button:active {
+  transform: translateY(0);
+}
+
+.app-selector-icon {
+  font-size: 1.1rem;
+}
+
+.app-selector-text {
+  font-size: 0.9rem;
+}
+
+.app-selector-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.app-selector-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.app-selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.app-selector-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.app-selector-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  line-height: 1;
+}
+
+.app-selector-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.app-selector-list {
+  padding: 1rem;
+  max-height: calc(80vh - 100px);
+  overflow-y: auto;
+}
+
+.app-selector-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: white;
+}
+
+.app-selector-item:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+  transform: translateX(4px);
+}
+
+.app-selector-item.active {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #f8f9ff 0%, #e8ebff 100%);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.app-selector-item-icon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.app-selector-item.active .app-selector-item-icon {
+  background: #667eea;
+}
+
+.app-selector-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-selector-item-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.app-selector-item-description {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.app-selector-item-badge {
+  background: #667eea;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.app-selector-item.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app-selector-item.disabled:hover {
+  border-color: #e0e0e0;
+  background: white;
+  transform: none;
+}
+
+.app-selector-item.disabled .app-selector-item-icon {
+  background: #e0e0e0;
+}
+
+.disabled-badge {
+  background: #999;
+}
+
+/* Scrollbar styling */
+.app-selector-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-selector-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.app-selector-list::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 3px;
+}
+
+.app-selector-list::-webkit-scrollbar-thumb:hover {
+  background: #5568d3;
+}
